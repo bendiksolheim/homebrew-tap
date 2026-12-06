@@ -3,8 +3,9 @@
 class CopilotPace < Formula
   desc "One-line GitHub Copilot credit pace meter"
   homepage "https://github.com/bendiksolheim/copilot-pace"
-  version "0.1.0"
   license "MIT"
+
+  depends_on "gh"
 
   on_macos do
     on_arm do
@@ -27,8 +28,6 @@ class CopilotPace < Formula
       sha256 "827c9f199c1c9f818c4b1e1192d094ccc7503c6d7cc875328b2a1f01702b2f8a"
     end
   end
-
-  depends_on "gh"
 
   def install
     bin.install "copilot-pace"
