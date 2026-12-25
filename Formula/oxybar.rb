@@ -3,8 +3,8 @@
 class Oxybar < Formula
   desc "Menu bar replacement configured with Lua"
   homepage "https://github.com/bendiksolheim/oxybar"
-  url "https://github.com/bendiksolheim/oxybar/releases/download/v0.1.1/oxybar-v0.1.1-aarch64-apple-darwin.tar.gz"
-  sha256 "ca50e21dbea138dd8d260142beb6a84df790dc143de547c155d9a29ab019d79f"
+  url "https://github.com/bendiksolheim/oxybar/releases/download/v0.2.0/oxybar-v0.2.0-aarch64-apple-darwin.tar.gz"
+  sha256 "82f661861b18462e74d633e9cafecc292a1fa4bb9738d9e70cec26bff842b780"
   license "MIT"
 
   depends_on arch: :arm64
@@ -12,6 +12,21 @@ class Oxybar < Formula
 
   def install
     bin.install "oxybar"
+    pkgshare.install "types"
+    (pkgshare/"luarc.json").write <<~JSON
+      {
+        "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+        "runtime.version": "Lua 5.4",
+        "workspace.library": ["#{opt_pkgshare}/types"]
+      }
+    JSON
+  end
+
+  def caveats
+    <<~EOS
+      For completion and type checking of your config in editors with lua-language-server:
+        cp -i #{opt_pkgshare}/luarc.json ~/.config/oxybar/.luarc.json
+    EOS
   end
 
   # Restarts after a crash or an error, but not after `oxybar exit`.
@@ -26,5 +41,6 @@ class Oxybar < Formula
 
   test do
     assert_match "oxybar #{version}", shell_output("#{bin}/oxybar --version")
+    assert_path_exists pkgshare/"types/oxybar.lua"
   end
 end
