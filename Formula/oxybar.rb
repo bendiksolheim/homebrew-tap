@@ -3,8 +3,8 @@
 class Oxybar < Formula
   desc "Menu bar replacement configured with Lua"
   homepage "https://github.com/bendiksolheim/oxybar"
-  url "https://github.com/bendiksolheim/oxybar/releases/download/v0.3.3/oxybar-v0.3.3-aarch64-apple-darwin.tar.gz"
-  sha256 "3650317a7c5d86efbb233d8cb08d116df551df34aecd45b334d9778dd87ee7cb"
+  url "https://github.com/bendiksolheim/oxybar/releases/download/v0.4.0/oxybar-v0.4.0-aarch64-apple-darwin.tar.gz"
+  sha256 "779ad702438543ff91914803c15f9dd3ab4282d949ac4c7154692e975cf9f16b"
   license "MIT"
 
   depends_on arch: :arm64
